@@ -1,30 +1,27 @@
-:root {
-  --border: #dddddd;
-  --text: #213547;
-  --muted: #6b7280;
-  --accent: #646cff;
-  --success: #16a34a;
-  --surface: #ffffff;
+@import "tailwindcss";
 
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  color: var(--text);
-  background-color: var(--surface);
+/* Design tokens: exposed to Tailwind as bg-surface, text-muted, border-border, ... */
+@theme {
+  --color-border: #dddddd;
+  --color-text: #213547;
+  --color-muted: #6b7280;
+  --color-accent: #646cff;
+  --color-success: #16a34a;
+  --color-surface: #ffffff;
+
+  --font-sans: system-ui, Avenir, Helvetica, Arial, sans-serif;
 }
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
+@layer base {
+  :root {
+    @apply font-sans leading-normal text-text bg-surface;
+  }
 
-body {
-  margin: 0;
-  min-height: 100svh;
-}
+  body {
+    @apply m-0 min-h-svh;
+  }
 
-#root {
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
+  #root {
+    @apply flex min-h-svh flex-col;
+  }
 }
